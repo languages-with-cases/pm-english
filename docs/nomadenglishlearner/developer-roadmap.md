@@ -1,28 +1,43 @@
 # NomadEnglishLearner — Developer roadmap
 
-Status: proposed delivery plan; no learner session or learning result is claimed.
+Status: delivery proposal updated with confirmed product decisions on **2026-11-21**; no learner session or learning result is claimed.
 Scope: application development, from the first observed Developer lesson to a limited usable Developer release. Public relations and commercial launch are outside this plan.
 Working codename: **NomadEnglishLearner**. The existing repository and prototype retain their current names.
 
 Execution: [Linear application project](https://linear.app/nomadenglishlearner/project/pm-english-59b507a3e682/overview), milestone **M1 — First observed Developer lesson**, issues **NOM-8–NOM-13** (linked in section 5).
 
-## 1. Product decision
+## 1. Confirmed direction and product decision
 
 Build the first program around one complete, observable workflow:
 
-**Reproduce a small bug → ask a useful technical question in English → interpret English help → apply and verify a fix → explain the result in English.**
+**Reproduce a small Python bug → ask a useful technical question in English → interpret English help → apply and verify a fix → explain the result in English.**
 
-Start with familiar vanilla JavaScript in the learner's existing editor and browser. Use Python instead if the familiarity check demonstrates a materially better fit. Do not require both languages in the first release.
+### Decisions confirmed on 2026-11-21
 
-The first deliverable is a tested lesson, with a facilitator if necessary. The first software deliverable implements that lesson from beginning to end. Building a large catalogue, a placement engine or an AI tutor before observing the workflow would leave the central product question unanswered.
+| Topic | Confirmed direction | Planning consequence |
+| --- | --- | --- |
+| First programming language | **Python first.** | Prepare Python fixtures and source material. JavaScript is outside the initial program scope. |
+| Delivery model | **Self-service.** | Normal lesson help, feedback, retry and completion must work without waiting for a person. |
+| Client | **A mobile app is required; Expo is attractive.** | Evaluate Expo/React Native as the leading candidate against a real lesson. Expo is not yet a final stack decision. |
+| Existing learner data | **Nothing is in production; there is no production data to preserve.** | Remove legacy-account/progress migration from the critical path. A fresh lesson/attempt schema is available. Code/content reuse remains a separate decision. |
+| AI and code execution | The earlier question was unclear; no implementation choice has been made. | Explain live AI help, automated assessment and in-app Python execution separately in section 6. |
+| Staffing and dates | The user's and Fedor's availability and development schedule will be settled later. | Keep responsibilities and effort components visible. Do not require capacity decisions now or invent dates. |
 
-The public prototype's five tracks are reference material and an optional observation surface. No decision has been made to retain its code, content, progression rules or data contracts. A separate Product Management experiment may proceed independently; its recruitment and findings do not block Developer.
+The first research deliverable is a tested lesson. A facilitator may observe it, supply the planned research materials and record interventions. **That research method does not make the release a human-reviewed service.** The application must eventually supply the routine help and feedback itself.
 
-The first release is deliberately bounded: a small Developer program for learners who already know the selected programming basics, can navigate their usual tools, and want help using English technical assistance. It is not an A2–C1 course, a general programming course or a five-program relaunch.
+Self-service means that a learner can start, attempt, obtain help, interpret it, verify a fix, review feedback, retry and complete a lesson without staff approval or routine manual grading. A support channel for exceptional failures and human review of product quality remain compatible with this definition.
+
+Start the natural-workflow observation in the learner's familiar Python environment. Use small scripts and familiar constructs; synthetic API-shaped records can provide a relevant context without a live bot or credentials. Mobile usability is a separate requirement to test, not a reason to distort the natural baseline.
+
+The mobile workflow is still open: a complete lesson on the phone, or a mobile companion to Python work on a computer. Resolve this before implementing the full lesson. Do not silently promise phone-only completion while relying on desktop execution. The mobile app is a committed product requirement; first-platform order and distribution remain open.
+
+The public prototype's five tracks are references and an optional observation surface. No code or content is automatically carried forward. There is no legacy-user migration obligation. A separate Product Management experiment may proceed independently and does not block Developer.
+
+The first release is a small self-service Developer program for learners who already know the selected Python basics and want help using English technical assistance. Broad A2–C1 coverage, a general programming course and a five-program relaunch remain outside the initial scope.
 
 ## 2. Evidence available now
 
-The repository was reviewed at [e004e8b](https://github.com/languages-with-cases/pm-english/commit/e004e8bf525391d3cf85ca0a5aaa6d095360a05d). These are source findings, not new live-browser or production-account tests.
+The repository was reviewed at [e004e8b](https://github.com/languages-with-cases/pm-english/commit/e004e8bf525391d3cf85ca0a5aaa6d095360a05d). These are historical source findings, not new live-browser or production-account tests. The branch later incorporated main's offline/artwork changes and renamed the changelog to CHANGELOG.md; this planning update preserves that work and does not re-audit every runtime component. The owner's 2026-11-21 clarification establishes that production learner-data migration is not required.
 
 | Verified source finding | Consequence for this plan |
 | --- | --- |
@@ -48,7 +63,9 @@ Record assistance independently. The standard reviewed English answer or source 
 - **S0:** no support.
 - **S1:** optional generic question checklist, small glossary or individual-word lookup, reread/highlight cue, or generic reminder to show evidence.
 - **S2:** sentence-level translation, repeated reformulation, or a task-specific technical hint.
-- **S3:** another person supplies the diagnosis, patch, full question or explanation.
+- **S3:** an additional helper, human or automated, supplies the learner's remaining diagnosis, patch, full question or explanation.
+
+Record whether each support came from the product, an external tool or the facilitator. In M3–M5 self-service trials, allowed routine S1 help must come from the product or explicitly supported external tools, without staff intervention; record the source and test any required handoff. Staff rescue is recorded as a failure of that part of the self-service flow. An automatically rewritten question does not demonstrate independent question writing.
 
 S0–S1 is the proposed meaning of *light scaffolding*. A response earns a quality score even after substantial help, but that combination must not be reported as independent performance.
 
@@ -64,12 +81,12 @@ Counts below are practical team decision thresholds, proposed in advance. They a
 
 **Deliverables**
 
-- Reviewed baseline task A and fresh comparable supported task B; optional unseen mini-probe C; a separate full task D reserved for follow-up, with independent starter states. Never reuse an exposed probe as an unseen task.
+- Reviewed Python baseline task A and fresh comparable supported task B; optional unseen mini-probe C; a separate full task D reserved for follow-up, with independent starter states. Never reuse an exposed probe as an unseen task.
 - A facilitator script, reviewed English help, a small optional support pack, and the four-outcome rubric.
 - A normal-workflow baseline followed by a supported full lesson, with actual question drafts, interpretation, code change, verification and explanation.
 - A short fresh probe if the learner has capacity; an explicitly recorded deferral or partial result otherwise.
 - An observation log and restricted evidence references; a redacted decision memo.
-- A focused prototype review and a bounded proposal for M2.
+- A focused prototype review and a bounded proposal for M2, including what the self-service mobile app must eventually supply instead of the facilitator.
 
 **Dependencies:** access to the first learner and their familiar tools; one facilitator; technical and language/content review responsibilities; a suitable way to keep participant evidence restricted. No application build or second program is needed.
 
@@ -79,87 +96,89 @@ Proceed to M2 to check repeatability. A partial or deferred C is explicitly unre
 
 **Detailed execution:** [first lesson protocol](first-lesson-protocol.md). The six issues in section 5 form this milestone.
 
-### M2 — Make the lesson repeatable and choose the implementation boundary
+### M2 — Make the Python lesson repeatable and test the mobile/self-service design
 
-**Outcome:** there is a stable enough lesson specification to implement, with initial evidence that the process is usable beyond the first taught example.
+**Outcome:** a stable enough lesson specification, feedback approach and mobile workflow to implement.
 
 **Deliverables**
 
-- A revised lesson and support pack based on M1.
-- Full task D, kept unexposed during M1, on a later available occasion, with the question template initially hidden and optional aids available on request. Replace D with another fresh variant if it has been exposed.
+- Revised Python materials and reserved task D, kept unseen during M1, on a later available occasion. Hide the question template initially; replace D if it has been exposed.
 - A second review of the actual artifacts using the same rubric; resolve consequential disagreement.
-- A small versioned lesson specification and a separate attempt/evidence record.
-- An explicit disposition for each reviewed prototype component and for existing learner data.
-- An effort breakdown, ownership and capacity estimate for M3.
+- A minimal versioned lesson definition, attempt record and feedback/evidence model, designed without legacy data migration.
+- A self-service feedback prototype: reviewed guidance and meaningful self-review, automatic checks, model-assisted assessment, or a justified combination. State what is machine-checked versus self-reviewed.
+- A reviewed set of valid paraphrases, incomplete questions, plausible wrong explanations and correct/broken patches for testing the selected feedback approach. Keep evaluation examples separate from examples used to tune it.
+- A focused Expo feasibility check on the intended mobile workflow: reading/code context, text input, copying/editing or computer handoff, save/resume, feedback and retry. Resolve phone-only versus companion use, initial mobile OS scope and the Python execution route.
+- A disposition for prototype reuse and an effort breakdown. Ownership, available hours and dates remain deferred until the team supplies capacity.
 
-**Dependencies:** interpretable M1 evidence and a learner follow-up; the focused reuse review; technical/content reviewers. Product Management is not a dependency.
+**Dependencies:** interpretable M1 evidence, learner follow-up, technical/content reviewers and access to representative target phones for the feasibility check. Product Management and legacy-data migration are not dependencies. Unsettled capacity does not block agreeing the design or preparing research.
 
-**Evidence to move forward:** another full task produces functional outcomes with S0–S1, without memorizing the earlier patch; the reduced-support result and any remaining dependence are documented. Instructions and artifacts are clear enough that another reviewer can assess them. The team has decided the first slice's runtime, persistence and feedback approach for concrete reasons.
+**Evidence to move forward:** a full fresh Python task produces functional outcomes with bounded support; instructions and artifacts are interpretable by another reviewer; the candidate mobile workflow is feasible; and the selected feedback supports review/retry without routine human intervention. Evaluation identifies how materially wrong explanations, incomplete evidence and correct paraphrases are treated. Do not select an evaluator solely because it agrees with a single reference wording.
 
-If the fresh task fails, iterate on the identified gap. Do not expand the catalogue to compensate. A later successful task is a formative transfer signal for one person, not proof of durable learning or a general effect.
+If fresh-task performance fails, revise the lesson. If automated personalized assessment is unreliable, narrow the claimed assessment or improve it before relying on it; do not replace it with an undisclosed human queue. Research raters may judge performance offline, but they are not a release dependency.
 
-### M3 — Ship one complete Developer lesson in the application
+### M3 — Ship one complete self-service mobile lesson
 
-**Outcome:** an invited learner can complete the observed workflow through a working application slice, using their existing tools for code execution.
-
-**Deliverables**
-
-- Task brief and expected behavior; free-text question draft and optional revision aids.
-- Reviewed English answer or source excerpt, a clarification path, and interpretation before editing.
-- Code-change and verification evidence capture; a short English cause/change/evidence explanation.
-- Draft persistence, resume, retry and revision history; clear save failure and recovery.
-- Feedback based on the rubric, initially human reviewed if needed, with “submitted” separate from “reviewed” and “outcome met.”
-- Minimal event capture for stage entry, submission/revision, support use, feedback and save failures.
-- One versioned lesson with starter/solution separation and reviewed technical checks.
-
-**Dependencies:** M2 lesson and implementation decisions; named engineering and feedback owners; delivery capacity. If cloud accounts or live AI are selected, their verification and operating work are additional explicit dependencies.
-
-**Evidence to move forward:** a learner completes the entire path without an engineer explaining navigation or repairing state. Every required artifact is recoverable after the supported interruption/reload flow. Missing evidence does not silently count as mastery. Text/code display is safe for learner-authored input, and the deployed slice matches the tested build. Human feedback requirements and turnaround are visible to the learner.
-
-Verify the actual chosen device/browser and editor handoff. Do not claim mobile code editing, cross-device sync or automated assessment unless those paths were implemented and checked.
-
-### M4 — Check the Developer program with additional learners
-
-**Outcome:** the team knows which starting profile the lesson serves and which problems recur across people.
+**Outcome:** an invited learner completes the Python workflow in the supported mobile experience without staff coaching or grading.
 
 **Deliverables**
 
-- Recruit a proposed **four additional Developer learners** with comparable practical programming familiarity, but varying English confidence, documentation habits and dependence on translation/AI.
-- Run the same version with a consistent protocol; record revisions and retests separately.
-- Expand only to a small path: a proposed three reviewed lessons addressing observed bottlenecks, plus an unseen checkpoint. Each lesson retains the whole workflow while changing emphasis. Reserve checkpoint variants from practice so later probes remain unseen.
-- Obtain a later fresh task with reduced visible support; record invitations and actual returns separately.
-- Summarize outcome-by-stage, support level, repeated blockers, authoring cost and feedback time.
+- A mobile lesson brief, original English question draft and optional revision aids.
+- Reviewed English help or a justified dynamic-help path, clarification, and interpretation before editing.
+- The selected Python execution/verification route: phone-contained or an explicitly supported computer handoff. Capture actual outputs and distinguish observed/checked results from self-report.
+- A short English cause/change/evidence explanation and usable self-service feedback, review, retry and completion.
+- Draft persistence, revision history, interruption/resume and recoverable save errors.
+- Explicit evidence status: attempted, checked, self-reviewed, needs revision or assessment unavailable, as applicable. “Submitted” and “self-reviewed” must not be presented as demonstrated mastery.
+- Minimal event capture for stage entry, support use, review/retry and failures; versioned content, fixtures and feedback configuration.
 
-**Dependencies:** usable M3 slice, recruitment and review capacity. If four additional learners are unavailable, continue formative use with the available people and state the narrower evidence; do not invent a cohort result.
+**Dependencies:** M2 lesson, feedback and execution choices; selected initial mobile platform(s); engineering capacity when implementation is scheduled. Any chosen AI/backend/execution service has explicit quality, cost and failure-handling work.
 
-**Proposed gate to a limited release:** at least 3 of the 4 new learners complete a full lesson with functional outcomes and S0–S1; at least 2 of the 4 complete a full fresh checkpoint with the same bounded support. Report the initial learner separately as longitudinal/repeat-use evidence: that learner has already seen several iterations. Count results for the same lesson version, resolve and retest repeated critical blockers, and report first attempts and retests separately. These are operational thresholds, not success-rate estimates.
+**Evidence to move forward:** a learner completes the whole supported mobile path, gets useful feedback and retries without an engineer repairing state or a person supplying missing instruction. Required artifacts survive interruption. The evaluated feedback remains correct on the reviewed example set. Failure or uncertainty provides a clear retry/reference route and does not falsely mark success.
 
-These small counts expose repeated problems; they do not establish population success rates, CEFR coverage or causal learning gains. Change the gate openly if recruitment or the intended cohort changes, retaining the rationale.
+Check a representative physical device for every platform claimed at this stage. If the app uses custom native dependencies, validate the corresponding development build, not only an Expo Go preview. A desktop observation or responsive prototype alone does not demonstrate this mobile gate.
 
-### M5 — First usable Developer pilot release
+### M4 — Check the self-service Developer program with additional learners
 
-**Outcome:** invited target learners can start, complete, return to and get feedback on a small useful Developer program under a sustainable support model.
+**Outcome:** establish recurring needs and usability failures beyond the first learner's habits.
 
 **Deliverables**
 
-- The reviewed three-lesson path and fresh checkpoint, with clear prerequisites and an example of the end result.
-- A deployed entry point, tested start/resume/retry flow, explicit feedback status and a learner-visible support route.
-- Versioned lesson content and attempts, release notes, rollback procedure, and a way to correct a flawed lesson without silently reinterpreting old attempts.
-- A documented decision to keep the prototype separate or migrate selected content/data, with verification of any actual migration.
-- Real-device checks for the supported environment; real-account and access-isolation checks if accounts/cloud are part of the release.
-- An owner and measured allowance for technical maintenance, content review and learner feedback.
+- A proposed four additional learners familiar with the selected Python concepts, with different English confidence and documentation/translation habits.
+- The same lesson version and a consistent protocol on the supported mobile workflow, with human observation separated from human rescue.
+- A proposed three reviewed lessons addressing observed bottlenecks, each retaining the full workflow, plus reserved unseen checkpoint variants.
+- Later fresh tasks with reduced visible support; invitations, actual returns, first attempts and retests recorded separately.
+- Outcome-by-stage, product support used, staff interventions, feedback errors, technical failures, content effort and operating costs.
 
-**Dependencies:** M4 evidence and resolved critical failures; an agreed audience/device/support boundary; capacity for ongoing delivery. Billing, public promotion, the other four tracks and a PM pilot are not dependencies.
+**Dependencies:** M3 self-service path, recruitment, research-review capacity and representative target devices. A researcher may score artifacts after a session without delaying the learner's progress.
 
-**Evidence of release readiness:** at least two target learners can start and later resume/return through the deployed flow without navigation coaching; required evidence remains intact; feedback can be delivered within the declared service model at the proposed cohort size; critical save/recovery/assessment failures are closed or excluded by a clearly stated supported scope. Record actual delivery and return evidence.
+**Proposed gate:** at least 3 of 4 new learners complete a full lesson with functional outcomes and S0–S1 from the product or explicitly supported external tools, without staff intervention; at least 2 of 4 complete a full fresh checkpoint with the same bounded support. Any required staff correction, manual grading or navigation rescue is recorded as a failure of that trial's self-service path. Resolve and retest repeated critical blockers and material feedback errors.
 
-A human-reviewed release can be usable. Describe it as a supported pilot while a human remains necessary. Wider self-service availability needs evidence that the support burden and failure handling remain acceptable. Do not infer retention from a scheduled follow-up.
+Report the initial learner separately as longitudinal evidence. Count comparable lesson versions and distinguish first attempts from retests. These are operational thresholds, not population success-rate estimates or causal learning claims. If recruitment changes, document the resulting evidence limits.
+
+### M5 — First usable self-service Developer mobile release
+
+**Outcome:** invited target learners can start, complete, return to and review a small useful Python program on the supported mobile platform(s), without routine staff intervention.
+
+**Deliverables**
+
+- The reviewed lesson path, unseen checkpoint, prerequisites and expected outputs.
+- A distributable mobile build and tested install/start/resume/retry/feedback path; initial OS and distribution channel explicitly selected.
+- The complete agreed code-verification workflow, including any computer handoff, with no hidden facilitator dependency.
+- Versioned lessons, attempts and feedback configuration, release notes and rollback. Content corrections do not silently reinterpret prior attempts.
+- Honest self-service assessment labels and a recovery path for network, AI, execution or saving failures selected for the release.
+- Real-device checks for supported platforms; account/access-isolation checks if accounts/cloud are used.
+- Operational ownership and cost/capacity planning when the team is ready to schedule release. No legacy-account/progress migration work is required.
+
+**Dependencies:** M4 evidence and closed critical failures; supported mobile workflow/platform/distribution decisions; implementation and operating capacity established later. Billing, promotion, other career tracks and PM are not dependencies.
+
+**Evidence of readiness:** at least two target learners install/start, complete, retry and later return through the deployed mobile flow without navigation coaching, manual assessment or staff approval. Evidence remains intact, normal feedback is available without a human queue, and material false-success/failure cases have been addressed. Test the actual selected execution route, rather than claiming verification from an unobserved pasted result.
+
+Limited self-review can be a deliberate self-service design if its limits are explicit and research shows that learners can use it. Personalized assessment claims require evaluated automated feedback. An exceptional support channel is compatible with self-service; routine manual grading is not. Scheduled follow-ups do not establish organic retention.
 
 ## 5. First milestone: six actionable issues
 
-All six are proposed backlog work, unassigned and undated. The documents provide drafts and source findings; they do not complete the learner-facing work.
+The existing issues remain proposed backlog work. Their descriptions are updated for Python, self-service and mobile. Task fixtures, lesson software and learner evidence still need to be produced; this roadmap is not a completed task pack.
 
-### 1. [NOM-8 — Finalize the Developer session protocol and evidence rubric](https://linear.app/nomadenglishlearner/issue/NOM-8/finalize-the-developer-session-protocol-and-evidence-rubric)
+### 1. [NOM-8 — Finalize the Developer session protocol and evidence rubric](https://linear.app/nomadenglishlearner/issue/NOM-8)
 
 **Acceptance criteria**
 
@@ -168,24 +187,28 @@ All six are proposed backlog work, unassigned and undated. The documents provide
 - Adopts or explicitly revises 0–2 quality and S0–S3 assistance, with NE/NO for outcomes not elicited/observed; distinguishes standard English lesson input from additional rescue and includes ambiguous examples.
 - Specifies language-switch logging, task-familiarity checks, stop/revise/reframe rules and how invalid attempts are retained.
 - Identifies facilitator/reviewer responsibilities and a restricted location for participant evidence, with recording optional.
-- Reviews the protocol with the person delivering it; estimates preparation and session capacity.
+- Reviews the protocol with the person delivering it; records preparation needs without requiring staffing or calendar commitments now.
+
+- Distinguishes facilitated Python research from later self-service mobile trials; records staff intervention separately from supports supplied by the product.
 
 **Dependencies:** none; can overlap task preparation and preliminary prototype review.
 
-### 2. [NOM-9 — Prepare matched debugging tasks and unseen checks](https://linear.app/nomadenglishlearner/issue/NOM-9/prepare-matched-debugging-tasks-and-unseen-checks)
+### 2. [NOM-9 — Prepare Python debugging tasks and unseen checks](https://linear.app/nomadenglishlearner/issue/NOM-9)
 
 **Acceptance criteria**
 
 - Supplies separate A baseline, B supported and D full follow-up starter states with one principal defect each, expected behavior, reproduction, reviewed solution and at least an original and a boundary/regression check. If an immediate mini-probe is used, supplies a separate C that does not expose D.
-- Uses the selected familiar JavaScript environment without a new framework, paid service, API credentials or deployment requirement.
+- Uses familiar Python constructs and the learner's usual Python environment; synthetic API-shaped data is acceptable. No new framework, live bot credentials or external service is required.
 - Reviews A/B comparability: code size, concept familiarity, debugging steps, reading demand and expected effort; B changes the scenario and mechanism rather than merely variable names.
 - A technical reviewer demonstrates the seeded failure and successful checks without revealing the answer in learner materials.
-- Documents a substitute task if preflight shows a concept is unfamiliar; Python is an alternative choice, not an additional first-release commitment.
+- Documents a simpler substitute Python task if a concept is unfamiliar. JavaScript is outside the initial program scope.
 - Tracks exposure: C is an optional mini-probe; D stays unseen for the later full check. A partially completed or exposed task is never relabeled unseen.
+
+- Separates fixture content and objective checks from the eventual execution environment so the tasks can inform the mobile workflow decision without assuming phone-only or desktop-companion use.
 
 **Dependencies:** protocol agreement for final calibration; fixture preparation can start in parallel.
 
-### 3. [NOM-10 — Prepare the minimal English help and support pack](https://linear.app/nomadenglishlearner/issue/NOM-10/prepare-the-minimal-english-help-and-support-pack)
+### 3. [NOM-10 — Prepare the minimal English help and support pack](https://linear.app/nomadenglishlearner/issue/NOM-10)
 
 **Acceptance criteria**
 
@@ -193,16 +216,18 @@ All six are proposed backlog work, unassigned and undated. The documents provide
 - Includes optional question fields, a small relevant glossary, an interpretation prompt, and cause/change/evidence cues.
 - Contains one prepared clarification for an underspecified question; does not silently repair the learner's request.
 - Distinguishes standard English answer/source input from extra support; classifies extra aids as S1 or greater. Generic scaffolds do not reveal the defect or patch.
-- Can be delivered manually with no AI integration, account or voice simulator.
+- Can be delivered manually during research, and specifies how the learner could obtain the same help, clarification and review without waiting for staff. Live AI, accounts and voice are not assumed.
 - A reviewer confirms that the language and technical load fit the chosen tasks and that help quality is recorded as a potential comparison difference.
+
+- Includes a worked reference and review criteria for a Python attempt; identifies where authored feedback/self-review suffices and where personalized automatic feedback would need evaluation.
 
 **Dependencies:** issues 1 and 2.
 
-### 4. [NOM-11 — Run the baseline and fresh supported Developer session](https://linear.app/nomadenglishlearner/issue/NOM-11/run-the-baseline-and-fresh-supported-developer-session)
+### 4. [NOM-11 — Run the baseline and fresh supported Developer session](https://linear.app/nomadenglishlearner/issue/NOM-11)
 
 **Acceptance criteria**
 
-- Confirms tool/technical familiarity, consent for evidence collection and chosen task variants.
+- Confirms Python/tool familiarity, consent for evidence collection and chosen task variants.
 - Observes A using normal tools and languages before revealing any English lesson template.
 - Runs B through question, interpretation, code change, verification and explanation; captures first and revised outputs.
 - Logs support and language switches with observed facts separated from the learner's report and the facilitator's interpretation.
@@ -210,22 +235,26 @@ All six are proposed backlog work, unassigned and undated. The documents provide
 - Scores or marks missing evidence for every stage; retains failures, setup problems and confounds.
 - Captures a brief debrief about usefulness, burden and what the learner would use again.
 
+- Records what the facilitator supplied that the self-service app must later provide. Tests any mobile interaction separately after the natural-workflow comparison, or marks the device change as a confound; the session alone does not validate the mobile release.
+
 **Dependencies:** issues 1, 2 and 3.
 
-### 5. [NOM-12 — Review prototype reuse and migration for the observed lesson](https://linear.app/nomadenglishlearner/issue/NOM-12/review-prototype-reuse-and-migration-for-the-observed-lesson)
+### 5. [NOM-12 — Review prototype reuse for the Python mobile lesson](https://linear.app/nomadenglishlearner/issue/NOM-12)
 
 **Acceptance criteria**
 
-- Reviews specific UI/translation, content, lesson, state/storage, account and test paths against the first-session workflow.
+- Reviews specific content, translation, lesson, state/storage and test paths against the Python workflow and required mobile app; distinguishes reusable ideas/data from browser-specific DOM/CSS code.
 - Produces a table of reuse after verification / adapt / leave in prototype / unresolved, with reason, dependency and next check for every candidate.
 - Checks a small sample of Developer content for technical fit; makes no commitment to port the whole catalogue.
-- Documents whether existing accounts/progress need preservation and who can establish the relevant external Firebase configuration.
+- Records the confirmed absence of production learner data: legacy-account/progress migration is not required. Defines a fresh versioned lesson/attempt model; any backend reuse is evaluated for the new mobile requirements.
 - Explains why authored-choice scores, target-sentence matching and XP-based reconciliation do not establish the new learning outcomes or preserve arbitrary new attempt histories.
 - Identifies the smallest implementation boundary and any unresolved decision that would change it.
 
+- Defines a focused Expo feasibility check for reading/code context, text entry, save/resume, feedback and the selected Python execution route; keeps Expo provisional and identifies phone-only versus computer-companion use as an unresolved product choice.
+
 **Dependencies:** preliminary source review can run before the session; final recommendations incorporate issue 4 findings. It must not delay the first learner session.
 
-### 6. [NOM-13 — Review M1 evidence and scope the repeatable lesson](https://linear.app/nomadenglishlearner/issue/NOM-13/review-m1-evidence-and-scope-the-repeatable-lesson)
+### 6. [NOM-13 — Review M1 evidence and scope the repeatable lesson](https://linear.app/nomadenglishlearner/issue/NOM-13)
 
 **Acceptance criteria**
 
@@ -234,106 +263,141 @@ All six are proposed backlog work, unassigned and undated. The documents provide
 - Records proceed to M2 / revise and repeat / reframe, with reasons against the published gate.
 - Documents fresh-probe status and remaining transfer uncertainty; creates a full follow-up task if necessary.
 - Defines the smallest M2 lesson changes and the decisions deferred until more learners or a second program.
-- Names responsibility roles, estimates required effort and compares it with actual available capacity before proposing dates.
+- Records the work and responsibility roles needed. Fedor's and the user's availability, ownership and schedule are explicitly deferred; they do not block agreeing the scope or preparing research. Estimate capacity before committing delivery dates later.
 - Keeps personally identifying details, raw transcripts and learner code out of public planning documents.
+
+- Carries Python, mobile and self-service into M2–M5 gates; removes routine staff grading and production-data migration as release dependencies. Separates live AI help, automatic assessment and Python execution choices.
 
 **Dependencies:** issues 4 and 5.
 
 ### Working order
 
-Protocol, task preparation and preliminary reuse review can proceed in parallel. Task-specific support follows the task definition. The session precedes evidence synthesis. The synthesis selects the next repeatability trial and implementation scope.
+Protocol, Python task preparation and preliminary reuse review can proceed in parallel. Task-specific support follows the fixtures. The session precedes evidence synthesis. Availability and scheduling are deferred; they do not block the planning decisions or preparation material.
 
-## 6. Engineering sequence tied to learning
+## 6. Engineering sequence and the AI/execution choices
 
-### First: establish the lesson and evidence
+### What the earlier question meant
 
-Use ordinary documents, prepared files and the learner's existing tools for M1. The investigator records artifacts manually. A small manual trial should answer whether an interface is needed at each step before that interface is designed.
+These are separate implementation questions, not a requirement to adopt an AI tutor or code runner:
 
-In M2, define only the data needed to preserve what was actually observed:
-
-- **Lesson definition:** stable lesson ID, content version, target workflow, technical prerequisites, fixture version, expected behavior, reviewed English source/help, allowed supports, required evidence and rubric version.
-- **Attempt:** pseudonymous learner/session ID, lesson/content/rubric versions, question drafts and revisions, actual answer/source used, interpretation, code-change reference, verification before/after, explanation, assistance events and submission status.
-- **Feedback:** reviewer/source, assessment per outcome, assistance context, requested revision and review status.
-
-Keep lesson definitions separate from attempts and feedback. Preserve actual source/answer versions when help varies. Use a program identifier if needed for basic separation; do not create a universal professional ontology.
-
-### Then: implement the full interaction, not isolated widgets
-
-Build the smallest path through all required stages before adding a large vocabulary system or dashboard. Allow backtracking and revisions. Reveal useful English help after a meaningful request and any necessary clarification, not only after a cosmetically complete form.
-
-Store drafts and recoverable attempts before adding cloud synchronization. A separate versioned local store is a reasonable pilot candidate if use stays on one device, provided the team reviews its limitations and evidence export. Choose cloud accounts only when the actual reviewer/learner workflow needs them; review authorization and reconciliation then.
-
-For initial feedback, use reviewed examples, explicit check criteria and a human rubric. Track “submitted,” “review pending,” “revision requested” and “outcome met” separately. A rubric is not an automatic semantic grader.
-
-Use the external editor/browser for execution first. Capture what was run and its result; do not treat pasted “tests passed” text as machine-verified evidence. In observed sessions the facilitator can witness it. If an unobserved release needs trustworthy execution verification, decide between explicit self-report, reviewable artifacts and a constrained execution mechanism.
-
-Test the concrete risks introduced by this flow: text safely rendered, incomplete submission not accepted as mastery, drafts/revisions surviving reload, lesson-version traceability, clear saving errors, retry without overwriting the original, and recovery after interruption. Broaden testing only for integrations selected for release.
-
-### Add complexity only for an observed constraint
-
-- Live AI is justified if useful clarification or answer variation cannot be delivered well enough with reviewed material. Compare correctness, inappropriate solution disclosure, uncertainty handling, cost and fallback before selecting it.
-- Integrated execution is justified by repeated editor/setup barriers or a concrete verification requirement. Do not begin with arbitrary remote code execution.
-- Automated scoring is justified by measured reviewer load and a reviewed set of real valid/invalid responses. Accepting paraphrases and rejecting plausible wrong explanations must be demonstrated.
-- Adaptation is justified by repeated differences in support needs and an action that reliably addresses them. A generic proficiency score is not required for manual support selection.
-
-## 7. Focused reuse and migration decisions
-
-| Candidate | Focus of the review | Provisional disposition |
+| Choice | Meaning in this project | Example |
 | --- | --- | --- |
-| Developer cases and explanations in content/dev.tsv and content/dev-best.tsv | Select a handful about clarification, expected/actual behavior and verification; review domain assumptions and language load. | Content reference or selective adaptation; no bulk migration. |
-| Translation/vocabulary and readable code/material UI | Does the learner find and use a word aid without losing their question or code context? Does keyboard use work? | Reuse candidate, verified in the new flow. |
-| Case/tone/build controllers and select/order/match practice | Can any view/control help while preserving genuinely authored input and explanation? | Reuse small rendering parts if useful; review/re-engineer the learning state and assessment. |
-| Content generation and immutable baseline | Are deterministic authoring, stable IDs and provenance useful without the old case contract? | Reuse techniques; do not assume the frozen old baseline is the schema for new lessons. |
-| State, track packaging, storage and Firebase reconciliation | Which existing user data actually matters? Can drafts and independent attempts be preserved? | Explicit keep-separate/migrate/archive decision; no silent reset or XP-based mastery mapping. |
-| Firebase accounts and external configuration | Are cross-device use or private reviewer access required? Who controls rules/domains? | Decide after the first workflow; verify real integration if selected. |
-| Tests, static delivery, styling and navigation | Which selected behaviors should survive? What new outcome and persistence risks must be tested? | Reuse relevant helpers and assets after focused checks; parity only for behavior deliberately retained. |
+| Dynamic AI help | A model produces a reply at lesson time from the learner's actual question, code or follow-up. This is separate from using AI to develop the app. | The learner asks why a filtered Python result is empty; the app asks for missing input or explains the relevant rule in English. |
+| Automatic assessment | Software evaluates an original question, interpretation or explanation and provides feedback. It can use deterministic rules, a model, or a combination. | The app recognizes a valid paraphrase but flags that the explanation contradicts the actual test output. |
+| Integrated execution | The learner runs Python and checks from the lesson interface. | Edit a small snippet, tap Run, inspect the output, change it and rerun the failing and regression cases. |
 
-A separate pilot route/store can be the least expensive reversible choice, but it is a proposal pending the review. If existing users need their progress preserved in a replacement, require a documented mapping or archive plan, representative migration fixtures and rollback. Old XP or case completion must not be converted into demonstrated ask/read/verify/explain ability.
+A static reviewed English answer can support a self-service lesson. Automatic code checks can work without a language model. AI feedback can work without executing code. Passing checks demonstrates behavior on those cases, not comprehension of the English explanation.
+
+**Current recommendation:** keep reviewed content and a constrained Python task as the initial reference. Evaluate what feedback the learner needs to review and improve their own work. If personalized free-text feedback is necessary, evaluate model-assisted assessment in M2 rather than assuming either a chatbot or exact-answer matching will solve it. Choose code execution after choosing the mobile workflow.
+
+### Define content, attempt and feedback separately
+
+- **Lesson:** stable identity, content/rubric versions, Python prerequisites and fixture, expected behavior, reviewed English sources, permitted support and required artifacts.
+- **Attempt:** lesson/version, original and revised question, actual answer/source, interpretation, code change, verification outputs, explanation, assistance source/level and status.
+- **Feedback:** source/method, feedback configuration or model version where relevant, per-outcome result, evidence basis, revision request and uncertainty status.
+
+There is no production-data migration requirement. Design these contracts for the new workflow; old XP and completed IDs do not constrain them. Preserve the evidence collected from the new pilot once it begins.
+
+### Resolve the mobile workflow early
+
+| Workflow | Required design work |
+| --- | --- |
+| Entire lesson on a phone | Readable Python/code and answer context, usable editing and keyboard behavior, an execution or genuinely adequate verification route, feedback, interruption and retry. |
+| Mobile companion to Python on a computer | Clear transfer of task/code and results, attempt identity across the handoff, return/resume and feedback without facilitator assistance. Cross-device persistence is considered only if this chosen workflow requires it. |
+
+Neither option is selected yet. The baseline may still use the learner's usual computer; test the chosen mobile experience separately before claiming mobile usability. A phone-based quiz that omits the actual debugging/verification stage would change the learning objective.
+
+Expo/React Native is the leading candidate to test because the user expressed interest in it. Expo supports Android, iOS and web through React Native and JavaScript/TypeScript tooling; Python here is the lesson language, not a decision about the mobile client's implementation language. Source: [Expo core concepts](https://docs.expo.dev/core-concepts/).
+
+Validate the difficult lesson interactions before committing the stack. Existing browser DOM/CSS handlers are not directly reusable as native React Native views; distinguish useful content and platform-independent logic from UI code. If native libraries are needed, use an appropriate development build for the feasibility check. Source: [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/). Expo does not itself select the Python runtime or assessment approach.
+
+### Self-service feedback is release work
+
+Start with the research rubric and reviewed references. For each outcome, decide whether the product can provide a meaningful check, an explicit self-review, or evaluated personalized feedback. Do not relabel a stored response as a correct answer merely to avoid a grader.
+
+For any automatic evaluator, compare results with independently reviewed examples: correct paraphrases, irrelevant but fluent text, omitted evidence, negation/meaning errors, copied code without explanation, and plausible wrong diagnoses. Record false passes, false failures and unresolved judgments. Version feedback changes and provide a retry/reference path when assessment is unavailable.
+
+Human reviewers can design content and audit results without participating in the normal lesson path. Self-service removes the per-attempt human queue; it does not remove quality review.
+
+### Python execution should follow the selected scope
+
+The first observed session can use the existing local Python interpreter. If integrated execution is chosen, investigate small controlled Python fixtures first, with a defined version and supported libraries.
+
+For on-device execution, verify the actual runtime and dependencies on each target OS, startup/resource behavior and how execution is interrupted. For hosted execution, define isolation, time/memory limits, permitted filesystem/network access, cost and recovery from service failure. Initial fixtures can avoid real Telegram credentials, network calls and unrestricted third-party packages.
+
+If external execution is selected, test the handoff and be precise about which results are self-reported versus checked by the app. Avoid choosing a remote execution service before knowing whether the product needs it.
+
+### Verify the selected complete path
+
+Implement the complete lesson before growing the catalogue. Test draft/revision survival across app interruption, safe display of learner text/code, version traceability, correct evidence/completion labels, feedback/retry, and recovery from the selected services' failures. Include the actual mobile keyboard and navigation behavior.
+
+Network/offline behavior, accounts, sync and backend hosting remain explicit choices. Existing prototype offline caching is a reference, not a guarantee that AI or code execution can work offline in the new mobile app.
+
+## 7. Focused reuse review without legacy migration
+
+| Candidate | Focus of review | Provisional disposition |
+| --- | --- | --- |
+| Developer cases and explanations | Select examples about clarification and evidence, then check their Python/domain fit and language load. | Reference/selective adaptation; no bulk commitment. |
+| Translation/vocabulary and material presentation | Do the interaction ideas help on the observed mobile workflow? | Candidate UX/content reuse; native implementation evaluated separately. |
+| Case/tone/build and practice mechanisms | Can any platform-independent logic or useful control behavior support original writing and explanations? | Review small parts; redesign assessment and state where needed. |
+| Authoring/generation and tests | Are stable IDs, versioning, provenance and deterministic fixture checks useful? | Reuse techniques without preserving the old baseline as the new schema. |
+| State/storage and accounts | What persistence and access does the new mobile flow require? | Fresh contracts are allowed; legacy-account/progress migration is out of scope. |
+| Delivery/assets | Which artwork/content can carry forward, and what does mobile distribution require? | Selective reuse after review; do not treat the static web deployment as the native app architecture. |
+
+The user's clarification removes production-data preservation as a design constraint. It does not require deleting the prototype or its history, and it does not imply that no content or code is useful. This change updates planning only; existing runtime data and files are not reset.
 
 ## 8. Decisions informed now versus later
 
-**The first lesson can inform:** task difficulty and language; where the learner needs assistance; useful question fields; glossary granularity; answer length/chunking; clarification needs; external-tool handoff; evidence and feedback fields; whether written explanation is enough; the distinction between content, interface and programming blockers.
+**The first lesson can inform:** Python task difficulty and technical prerequisites; where the learner needs assistance; useful question fields; glossary granularity; answer length/chunking; clarification needs; external-tool handoff; evidence and feedback fields; whether written explanation is enough; the distinction between content, interface and programming blockers.
 
 **Additional Developer learners must inform:** recurring entry profiles; support differences; self-directed usability; repeated use; evaluator consistency; feedback effort; realistic content breadth; whether the first lesson is representative.
 
 **A tested second program should inform:** shared lesson abstractions, professional competency taxonomies, cross-program prerequisites and progress, generalized branching, shared adaptation, course/authoring administration and reusable instructor workflows. Fedor's PM exploration may produce that evidence independently. Developer can ship first.
 
-Ordinary boundaries—versioned content, attempts, feedback and program IDs—are useful now. A common account/storage service can be chosen for immediate needs without pretending that the two programs share the same educational model.
+Ordinary boundaries—versioned content, attempts, feedback and program IDs—are useful now. An account/storage service can be chosen for actual mobile needs without assuming that the two programs share the same educational model.
 
 ## 9. Existing proposals: priority and trigger
 
 | Proposal | Decision for the Developer pilot | Reconsider when |
 | --- | --- | --- |
 | NOM-5: A2–C1 placement | Defer the broad test. Use a short technical-familiarity and functional-English entry task. Do not assign a CEFR level from a reported exam total. | Multiple learners have distinct entry needs and the test result would change a specific next action; validate the assessment separately. |
-| NOM-5: adaptation | Start with visible optional supports and manual selection, logging what helped. | Repeated learner evidence supports a useful routing rule and reviewers can identify wrong routing. |
+| NOM-5: adaptation | Start with visible optional supports selected by the learner, logging what helped. Researcher selection is permitted during discovery only. | Repeated learner evidence supports a useful routing rule and reviewers can identify wrong routing. |
 | NOM-6: professional theory cards | At most a short optional reminder needed for the current task. Recalibrate if unfamiliar programming dominates. | A recurring concept gap can be addressed briefly without changing the program into programming instruction. |
 | NOM-7: Voice Meeting Simulator | Defer beyond the written workflow. Existing speech repetition is not a validated meeting lesson. | Spoken clarification/meetings are an observed priority; test a human role-play before investing in ASR, intent models, dialogue branching or mobile model performance. |
 | Subscriptions | Defer payment implementation and entitlement design. Commercial launch is outside this app roadmap. | A repeatable useful experience, operating/review cost and a concrete paid offer exist. Commercial research can run separately without blocking the lesson. |
 
 These are sequencing recommendations. Existing proposal issues remain available; they are not declared invalid or silently closed.
 
-## 10. Assumptions, capacity and open decisions
+## 10. Assumptions, deferred capacity and remaining decisions
+
+### Confirmed constraints
+
+Python is first; the release must be self-service; a mobile app is required; Expo is a candidate; there is no production learner-data migration requirement. Staffing, availability and development dates will be settled later.
 
 ### Explicit assumptions
 
-- **Staffing:** no capacity was supplied. Facilitation/product decisions, technical task review, English/content review and engineering/operations need owners. These are responsibilities, not an assumption of four hires. One person can cover several, but substantive review needs a second perspective.
-- **Timing:** the first session is designed for roughly 60–75 minutes including debrief/breaks as needed, and a later full fresh check can be 15–25 minutes. These are protocol timeboxes, not project estimates. No release dates, due dates or fixed weekly sprint promises are made.
-- **Learner level:** the first recruit already uses some English and familiar programming tools; task-level questioning, comprehension and explanation remain unmeasured. A reported IELTS score is background information, not a technical-English placement rule.
-- **Implementation:** source inspection confirms a static modularized prototype, authored content and optional Firebase integration. Live deployment behavior, actual user volume, deployed rules, retention and learning effectiveness were not revalidated in this planning task.
-- **Release model:** the recommended first release is an invited, desktop/laptop Developer pilot with external code execution and declared human feedback. If this assumption is rejected, scope must be re-estimated.
+- **Research:** the first learner already uses Python, but familiarity with the chosen constructs and the four English outcomes still requires observation. A reported exam total is not a technical-English placement rule.
+- **Session design:** approximately 60–75 minutes for the first observed session and 15–25 minutes for a later full check remain protocol timeboxes, not delivery estimates.
+- **Human roles:** facilitation, technical/content review, engineering and operations are necessary responsibilities. These are not assumed hires or current assignments. Human research review is distinct from the self-service lesson path.
+- **Implementation:** original source findings are dated and bounded. Existing offline/PWA work is preserved; this revision does not claim to have validated an Expo app, Python runner or automated evaluator.
+- **Platform:** mobile is required. Android/iOS order, release distribution and phone-only versus computer-companion use are still undecided. No desktop-only release is treated as fulfilling the mobile requirement.
 
-### Open decisions that materially change sequence
+### Remaining decisions that change scope
 
-| Decision | Recommended starting assumption | Consequence if different |
+| Decision | Why it matters | When to resolve |
 | --- | --- | --- |
-| What language/concepts does the first learner know well enough for the task? | One vanilla-JS task after preflight. | A Python-first program changes fixtures, sources and reviewer expertise; supporting both multiplies content work. |
-| Is the release supported or fully self-service? | Human-reviewed feedback with clear status and capacity. | Fully automated feedback requires evaluator validation and more engineering before release. |
-| Is same-device desktop use enough? | Familiar editor/browser, same-device resume. | Mobile coding, cross-device resume and offline requirements add UX, execution and persistence work. |
-| Must existing prototype accounts/progress be preserved? | Keep the pilot distinct until actual data needs are established. | Replacement with migration requires data mapping, external configuration access and rollback checks. |
-| Do dynamic AI responses or integrated execution solve an observed barrier? | Reviewed help and external tools first. | Adding either changes infrastructure, quality checks, costs and support responsibilities. |
-| Who can recruit, facilitate, review and build, and for how many hours? | Allocate responsibilities before committing M2/M3 work. | Delivery order is constrained by the bottleneck; learner availability and feedback throughput are real dependencies. |
+| Whole lesson on a phone, or mobile plus computer? | Determines code editing/execution, handoff and possible sync. | M2, before implementing the complete mobile path. |
+| Which mobile OS first and what distribution path? | Determines real-device checks, build/release work and access for testers. | During the focused mobile feasibility check. |
+| Is reviewed help sufficient, or are dynamic AI replies needed? | Changes response behavior, cost, quality evaluation and fallback. | Against observed clarification needs in M1/M2. |
+| What feedback is promised for original writing? | Meaningful self-review and personalized automatic assessment require different engineering and validation. | M2; make limitations explicit before M3. |
+| Where does Python execute, and which features must work without network? | Determines runtime/library constraints, service cost, recovery and the mobile interaction. | With the chosen mobile workflow in M2. |
+| What code/content is worth reusing? | Affects implementation effort; old progress compatibility is not required. | Focused review informed by M1. |
 
-At the M1/M2 gates, estimate authoring/review, engineering and operations separately in person-hours or person-days, compare each with actual weekly availability, then add learner recruitment/follow-up dependencies. Record observed minutes per reviewed attempt and supported learner before choosing release cohort size. A calendar derived only from coding effort would omit the likely content and review bottlenecks.
+The user's and Fedor's availability and the development schedule are deliberately deferred. Continue scope/design and research preparation without requesting those decisions now. Record effort components as the plan becomes concrete; choose owners, compare work with available hours and commit dates only when capacity is supplied.
+
+### Planning inventory
+
+This commit contains the roadmap, first-session protocol, first-milestone issue specifications and links, evidence gates, engineering sequence, prototype review scope, feature deferrals and the confirmed decisions above. It does not contain completed Python task fixtures, task-specific reviewed answers, application code for the new lesson, an implemented Expo app, an AI evaluator, a Python runner or results from an actual learner session. Those remain work defined by the plan.
 
 ## 11. Limits of the evidence
 

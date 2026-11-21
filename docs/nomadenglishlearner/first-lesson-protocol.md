@@ -1,6 +1,8 @@
 # NomadEnglishLearner — first Developer lesson protocol
 
-Status: proposed protocol to finalize and dry-run under M1. No participant results have been collected.
+Status: proposed Python protocol, updated for the confirmed 2026-11-21 direction. Finalize and dry-run under M1. No participant results have been collected.
+
+Product target: a self-service mobile app; Expo is a candidate. This protocol uses human observation for research, while the normal release flow must provide help, feedback, retry and completion without staff. No production learner-data migration is required. Availability and schedules will be settled later.
 Parent plan: [Developer roadmap](developer-roadmap.md).
 
 ## Purpose
@@ -18,9 +20,9 @@ Use a participant code such as P01 in the planning/evidence index. Do not put id
 ### People and environment
 
 - Identify a facilitator, a technical task reviewer and a person able to review the English/help material. One person may hold several responsibilities, with a second perspective on the fixtures and assessment.
-- Use the learner's usual editor, browser/devtools and computer where possible.
-- Confirm which parts of vanilla JavaScript the learner actually uses. Choose Python only if it is demonstrably the better first-task fit.
-- Prepare local files that work without package installation, unfamiliar framework, external API credentials, deployment or paid service.
+- Use the learner's usual editor, Python interpreter and debugging tools for the natural baseline.
+- Confirm which Python constructs and everyday tasks the learner actually knows. Python is the selected first language; simplify the task within Python if needed.
+- Prepare small Python files and synthetic data that work in the familiar environment without new packages, unfamiliar frameworks, live API credentials, deployment or a paid service.
 - Check the runtime and expected behavior before the learner arrives. Do not treat setup time as language performance.
 
 ### Separate task states and exposure control
@@ -36,7 +38,7 @@ For each task retain: starter, task brief, expected/actual behavior, reproductio
 
 A and B should be similar in code size, number of concepts, debugging steps, English reading demand and likely effort. The technical reviewer records why they are comparable; exact equivalence is not assumed.
 
-Illustrative candidates are a local contact-search defect involving a return value and a small total-calculation defect involving form input. They are alternatives to review, not approved fixtures or a claim that they are equally difficult. Avoid unfamiliar database, authentication or deployment concepts merely because they appear in the prototype. Use a substitute if preflight shows a missing programming prerequisite.
+Illustrative candidates are small Python scripts that filter mocked message records or interpret a simulated API response. They are candidates to calibrate, not completed fixtures or a claim of equal difficulty. Review distinct bug mechanisms and familiar constructs; synthetic Telegram-shaped records can be recognizable without a live bot. Avoid unfamiliar databases, authentication, networking or deployment. Use a simpler Python substitute if preflight shows a missing prerequisite.
 
 ### English support pack
 
@@ -50,7 +52,7 @@ Prepare only what is needed for B:
 
 Do not use a complete worked version of B as the generic language scaffold. The standard reviewed English answer/source is lesson input, not S2–S3 rescue: it may identify the technical mechanism. The learner must still interpret it and choose/apply/check the change. S2–S3 record extra assistance that performs this remaining learner work, including wholesale translation or a facilitator selecting/applying the patch. Record the actual answer and whether it already supplied code; a copied patch alone never demonstrates understanding.
 
-Use a human-selected reviewed reply before integrating a live AI tutor. If the learner uses an external model during the baseline, record the actual answer and language used. Differences in answer source or quality are a comparison limit, not evidence that the scaffolding alone caused a result.
+For M1 research, a facilitator may deliver the reviewed reply. Specify how a self-service app could provide the same standard material or clarification; this does not commit to a live AI tutor. If the learner uses an external model during the baseline, record the actual answer and language used. Differences in answer source or quality are a comparison limit, not evidence that the scaffolding alone caused a result.
 
 ## 2. Run of session
 
@@ -99,12 +101,12 @@ Keep observations distinct from the learner's explanation and your hypothesis. A
 
 ### D. Fresh supported task B — around 20–25 minutes
 
-1. **Reproduce.** Open a clean B starter. Ask for expected and actual behavior.
+1. **Reproduce.** Open a clean Python B starter. Ask for expected and actual behavior.
 2. **Draft.** Ask the learner to write their own English help request. Save it before offering support.
 3. **Revise.** Offer the question checklist and glossary. Save the revision and the support used.
 4. **Receive help.** Give the reviewed English reply or source once the request is answerable. If essential context is missing, use the prepared English clarification and let the learner supply it.
 5. **Interpret before editing.** Ask which statement matters, what it means here, and what change they expect to try. Retain their words.
-6. **Apply.** Let the learner edit the code in the normal environment. Keep the diff or before/after.
+6. **Apply.** Let the learner edit the Python code in the normal environment. Keep the diff or before/after.
 7. **Verify.** Have them reproduce the initial failure and rerun that check after the change, then select/run a relevant boundary or regression case.
 8. **Explain.** Ask for a short English explanation covering cause, change and evidence.
 
@@ -195,9 +197,9 @@ The implementation must satisfy the task's technical checks. Keep a separate not
 | S0 | Learner independently drafts, reads, edits and checks. | Independent within the task/environment. |
 | S1 | Optional generic checklist, small glossary/word lookup, reread/highlight cue, generic reminder to show evidence. | Light support; allowed by the proposed pilot gate. |
 | S2 | Sentence-level translation, repeated rewriting, specific debugging hint, explanation of an unfamiliar concept. | Substantial support; useful diagnostic outcome, not a light-support success. |
-| S3 | Facilitator supplies the diagnosis, patch, complete question or explanation. | Assisted completion; does not demonstrate the corresponding learner capability. |
+| S3 | An additional helper, human or automated, supplies the learner's remaining diagnosis, patch, complete question or explanation. | Assisted completion; does not demonstrate the corresponding learner capability. |
 
-Treat the standard answer/source as recorded lesson input, not as an assistance event merely because it explains the cause. Record additional support by stage. A glossary used while writing does not imply that verification was assisted. Mark use of AI or a copied answer and whether the learner independently interpreted and tested it. Tool use is context; supplying the missing learner work is the relevant distinction.
+Treat the standard answer/source as recorded lesson input, not as an assistance event merely because it explains the cause. Record additional support by stage and source (product, external tool or facilitator). A glossary used while writing does not imply that verification was assisted. Mark use of AI or a copied answer and whether the learner independently interpreted and tested it. Tool use is context; supplying the missing learner work is the relevant distinction.
 
 ## 6. Observation log template
 
@@ -243,6 +245,26 @@ Choose one:
 
 ### Next step and ownership
 
-State the smallest lesson change, the later full fresh-task requirement, the component review needed, reviewer/facilitator/engineering responsibilities and capacity. List uncertainties that require more learners separately from questions that can be resolved by correcting the current task.
+State the smallest Python lesson change, the later full fresh-task requirement, the component review needed and the responsibilities involved. Availability, assignments and development dates remain deferred; do not require them to agree the next design step. List uncertainties that require more learners separately from questions that can be resolved by correcting the current task.
 
 Do not label a within-session improvement a causal learning gain. Different tasks, help sources, order effects and practice all limit that conclusion. A later fresh task adds useful evidence, but one learner still cannot establish general effectiveness.
+
+## 8. Turning research findings into a self-service mobile lesson
+
+Human delivery in M1 tests the lesson; it does not establish self-service readiness. For each facilitator action, record what the application must later provide: clarification, a glossary, interpretation guidance, verification instructions, feedback or error recovery.
+
+The required mobile workflow is not yet selected. Preserve the learner's natural Python setup for A/B, then separately test phone-only completion versus a mobile companion to computer execution. Do not attribute a device-switch problem to English ability, or assume a successful desktop session validates mobile use.
+
+Before M3, specify:
+
+- Which English help is authored and which, if any, is generated from the learner's actual question.
+- How original writing receives useful feedback or an explicitly labeled self-review without waiting for a person.
+- Where Python runs, what the app checks directly and what evidence is self-reported.
+- How reading, code/question context, input, interruption/resume and retry work on target phones.
+- Which Android/iOS platform and distribution route are first; Expo remains a candidate until the relevant flow is checked.
+
+Later self-service trials can be observed, and researchers can independently score artifacts afterwards. A learner who needs staff coaching, task-specific rescue or manual approval to finish has not demonstrated the corresponding self-service path. Normal S1 aids must come from the product or explicitly supported external tools, without staff intervention. Record the source and test any required handoff.
+
+A worked reference and a meaningful self-review can be deliberate initial feedback. If the product claims individualized correctness judgments, evaluate the automatic assessor on valid paraphrases, missing context, plausible wrong explanations and incorrect patches. Keep machine-checked, self-reviewed and unassessed evidence distinct.
+
+Code execution and assessment are separate: running the checks does not prove English comprehension, and useful English feedback does not prove the code passes. Neither is selected simply by choosing Expo for the mobile client.

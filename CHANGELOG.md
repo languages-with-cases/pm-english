@@ -6,6 +6,16 @@ Add new entries at the top. Each entry describes one coherent change and is comm
 
 ## Entries
 
+### 2026-11-21 19:01:08 UTC — Confirm Python-first self-service mobile planning
+
+- **Status and references** Planning-only update to draft [PR #10](https://github.com/languages-with-cases/pm-english/pull/10), branch `docs/nomadenglishlearner-developer-roadmap`, based on [c099652](https://github.com/languages-with-cases/pm-english/commit/c0996528d99a86b6016426679204c9cbaa9800b6). The prior merge from main and CHANGELOG.md translation/rename are preserved.
+- **Decisions and purpose** Recorded the owner's 2026-11-21 choices: Python is the first lesson language; the target release is self-service; a mobile app is required and Expo is a candidate; no production learner data needs migration; availability and schedules will be settled later. Separated live AI help, automatic assessment and integrated Python execution, leaving unresolved implementation choices explicit.
+- **Plan changes** Reworked M2–M5 around self-service feedback, the selected mobile/Python workflow, physical-device checks and completion without routine staff intervention. Retained facilitated M1 research, separate unseen follow-up tasks, bounded evidence claims and independent PM exploration. Removed legacy-data migration and mandatory human grading from release dependencies. Added a clear inventory of committed planning versus unimplemented fixtures/software.
+- **Files** `docs/nomadenglishlearner/developer-roadmap.md`, `docs/nomadenglishlearner/first-lesson-protocol.md`, the planning note in `АРХИТЕКТУРА.md`, and this log. Corresponding Linear M1 issue descriptions and project roadmap summary are updated to the same direction.
+- **Compatibility** Runtime code, content, IDs, XP, persistence, authentication, offline assets and deployment are unchanged by this revision. No existing files/data are reset. No Expo application, Python runner, automated evaluator or learner result is claimed.
+- **Verification** Checked the original planning inventory, current PR/branch and repository instructions; checked relevant Expo documentation; reviewed the revised gates for consistency; checked relative links, issue IDs, catalogue entries and whitespace. Game/runtime tests are unnecessary for this Markdown-only revision. Mobile, learner and real-service validation remain future work.
+- **Next steps** Finalize the Python protocol/fixtures and collect M1 evidence. During M2, settle phone-only versus computer-companion use, initial mobile platforms, self-service feedback and Python execution. Record availability and delivery dates later.
+
 ### 2026-11-21 18:36:12 UTC — Merge the Developer roadmap with main and translate the changelog
 
 - **Status and references** Draft [PR #10](https://github.com/languages-with-cases/pm-english/pull/10) on `docs/nomadenglishlearner-developer-roadmap`. The merge commit incorporates `main` at `15c74f8`.
