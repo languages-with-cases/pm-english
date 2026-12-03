@@ -395,7 +395,7 @@ function tracksView() {
   h +=
     "<h1>" +
     (TK ? "Change track" : "Choose your track") +
-    '</h1><div class="sub">Each track is its own career path with its own cases, words and progress. You can switch at any time, and your progress in every track is kept.</div><div class="track-grid">';
+    '</h1><div class="sub">Each track is its own career path with its own cases, words and progress. You can switch at any time, and your progress in every track is kept.</div>';
   TRACKS.forEach(function (m) {
     var d = dataFor(m.id),
       pr = trackProgress(m.id),
@@ -475,5 +475,5 @@ function tracksView() {
     }
     h += "</div>";
   });
-  return h + "</div>";
+  return h;
 }

@@ -59,7 +59,7 @@ function toast(m) {
   t.id = "toast";
   t.className = "toast";
   t.textContent = m;
-  document.body.appendChild(t);
+  document.getElementById("app-frame").appendChild(t);
   setTimeout(function () {
     if (t.parentNode) t.parentNode.removeChild(t);
   }, 1900);

@@ -60,7 +60,7 @@ function practiceListView() {
     '<h1>Additional practice</h1><p class="sub">' +
     esc(trackName()) +
     "</p>" +
-    '<p lang="ru">Дополнительная практика: нажимайте на готовые ответы. Результат сохраняется отдельно от глав и не меняет проходной балл.</p><div class="practice-list">';
+    '<p lang="ru">Дополнительная практика: нажимайте на готовые ответы. Результат сохраняется отдельно от глав и не меняет проходной балл.</p>';
   practiceTasks(CUR_TRACK).forEach(function (t) {
     var done = (S.practiceDone || []).indexOf(t.id) >= 0;
     h +=
@@ -78,7 +78,7 @@ function practiceListView() {
       practiceButton("start", t.id, done ? "Try again" : "Start", 'class="cta"') +
       "</article>";
   });
-  return h + "</div></section>";
+  return h + "</section>";
 }
 function practiceShuffled(items) {
   return shuffle(items.length).map(function (i) {

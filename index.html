@@ -18,12 +18,11 @@
     />
     <link rel="stylesheet" href="assets/styles/foundation.css?v=structure-v1" />
     <link rel="stylesheet" href="assets/styles/screens.css?v=structure-v1" />
-    <link rel="stylesheet" href="assets/styles/career.css?v=branding-v3" />
+    <link rel="stylesheet" href="assets/styles/career.css?v=mobile-frame-v1" />
     <link rel="stylesheet" href="assets/styles/theme.css?v=structure-v1" />
-    <link rel="stylesheet" href="assets/styles/lessons.css?v=responsive-v1" />
+    <link rel="stylesheet" href="assets/styles/lessons.css?v=mobile-frame-v1" />
     <link rel="stylesheet" href="assets/styles/account.css?v=structure-v1" />
     <link rel="stylesheet" href="assets/styles/practice.css?v=structure-v1" />
-    <link rel="stylesheet" href="assets/styles/responsive.css?v=responsive-v1" />
     <script defer src="data/career/index.js?v=structure-v1"></script>
     <script defer src="data/career/dev.js?v=structure-v1"></script>
     <script defer src="data/career/pm.js?v=structure-v1"></script>
@@ -46,14 +45,14 @@
     <script defer src="src/app/state.js?v=structure-v1"></script>
     <script defer src="src/core/progression.js?v=structure-v1"></script>
     <script defer src="src/core/storage.js?v=offline-v1"></script>
-    <script defer src="src/app/navigation.js?v=structure-v1"></script>
+    <script defer src="src/app/navigation.js?v=mobile-frame-v1"></script>
     <script defer src="src/features/cases/controller.js?v=structure-v1"></script>
     <script defer src="src/features/events.js?v=structure-v1"></script>
     <script defer src="src/features/vocabulary.js?v=structure-v1"></script>
     <script defer src="src/features/reading.js?v=structure-v1"></script>
-    <script defer src="src/ui/home.js?v=responsive-v1"></script>
+    <script defer src="src/ui/home.js?v=structure-v1"></script>
     <script defer src="src/features/cases/view.js?v=structure-v1"></script>
-    <script defer src="src/features/translations.js?v=structure-v1"></script>
+    <script defer src="src/features/translations.js?v=mobile-frame-v1"></script>
     <script defer src="src/features/speech.js?v=structure-v1"></script>
     <script defer src="src/features/preparation.js?v=structure-v1"></script>
     <script defer src="src/features/reports.js?v=structure-v1"></script>
@@ -62,18 +61,20 @@
     <script defer src="src/features/career-path.js?v=structure-v1"></script>
     <script defer src="src/features/lesson/controller.js?v=structure-v1"></script>
     <script defer src="src/features/lesson/view.js?v=structure-v1"></script>
-    <script defer src="src/core/tracks.js?v=responsive-v1"></script>
+    <script defer src="src/core/tracks.js?v=structure-v1"></script>
     <script defer src="src/features/account.js?v=structure-v1"></script>
-    <script defer src="src/features/practice.js?v=responsive-v1"></script>
+    <script defer src="src/features/practice.js?v=structure-v1"></script>
     <script defer src="src/features/career-practice.js?v=structure-v1"></script>
-    <script defer src="src/app/render.js?v=responsive-v1"></script>
+    <script defer src="src/app/render.js?v=structure-v1"></script>
     <script defer src="src/ui/scroll.js?v=structure-v1"></script>
     <script defer src="src/ui/overscroll.js?v=structure-v1"></script>
     <script defer src="src/features/offline.js?v=offline-v1"></script>
     <script defer src="src/app/boot.js?v=offline-v1"></script>
   </head>
   <body>
-    <div class="splash" id="splash"><img alt="" src="assets/images/launch.jpg" /></div>
-    <div id="app"></div>
+    <div id="app-frame">
+      <div class="splash" id="splash"><img alt="" src="assets/images/launch.jpg" /></div>
+      <div id="app"></div>
+    </div>
   </body>
 </html>

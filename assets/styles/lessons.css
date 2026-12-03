@@ -148,6 +148,15 @@ html,
 body {
   height: 100%;
   overflow: hidden;
+  background: #f0f3f8;
+}
+/* Keep the phone's fixed layers inside the centered frame. */
+#app-frame {
+  position: fixed;
+  inset: 0;
+  max-width: 430px;
+  margin-inline: auto;
+  contain: layout;
   background: var(--bg);
 }
 #app {
@@ -159,16 +168,26 @@ body {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: auto;
-  padding-left: max(20px, calc((100% - 480px) / 2));
-  padding-right: max(20px, calc((100% - 480px) / 2));
+  padding-inline: 20px;
   padding-top: calc(18px + env(safe-area-inset-top, 0px));
-  padding-bottom: var(--app-bottom-padding, 140px);
 }
 body:has(.nav)::after {
   display: none;
 }
 .nav {
   z-index: 6;
+}
+@media (min-width: 431px) {
+  #app {
+    scrollbar-width: none;
+  }
+}
+.top:has(> .tag) {
+  flex-wrap: wrap;
+}
+.top > .tag {
+  max-width: 100%;
+  white-space: normal;
 }
 /* logo: PM spans exactly from top of E to bottom of g */
 .brand {
