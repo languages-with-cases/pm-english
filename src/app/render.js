@@ -66,7 +66,7 @@ function render() {
 
 function padApp() {
   var nv = document.querySelector(".nav");
-  $app.style.paddingBottom = nv ? nv.offsetHeight + 72 + "px" : "28px";
+  $app.style.setProperty("--app-bottom-padding", nv ? nv.offsetHeight + 72 + "px" : "28px");
 }
 
 window.addEventListener("resize", padApp);

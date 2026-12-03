@@ -1,17 +1,17 @@
 /**
- * Shared bottom navigation, home dashboard and streak display.
+ * Shared navigation, home dashboard and streak display.
  * Classic browser script; dependency order is declared in index.html.
  */
 function nav() {
   var t = function (id, label, svg) {
-    return (
-      '<button class="' +
-      (ui.view === id ||
+    var active =
+      ui.view === id ||
       (id === "levels" && ui.view === "articles") ||
-      (id === "home" && (ui.view === "event" || ui.view === "evintro"))
-        ? "on"
-        : "") +
-      '" onclick="go(\'' +
+      (id === "home" && (ui.view === "event" || ui.view === "evintro"));
+    return (
+      "<button" +
+      (active ? ' class="on" aria-current="page"' : "") +
+      " onclick=\"go('" +
       id +
       "')\">" +
       svg +
@@ -21,7 +21,7 @@ function nav() {
     );
   };
   return (
-    '<div class="nav"><div>' +
+    '<nav class="nav" aria-label="Main"><div>' +
     t(
       "home",
       "Home",
@@ -37,7 +37,7 @@ function nav() {
       "Words",
       '<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
     ) +
-    "</div></div>"
+    "</div></nav>"
   );
 }
 
@@ -106,7 +106,7 @@ function home() {
   var due = dueCount();
   var n = Math.min(S.day.n, GOAL);
   var h =
-    '<div class="toprow"><div class="brand" style="--b1:\'' +
+    '<div class="home-layout"><div><div class="toprow"><div class="brand" style="--b1:\'' +
     esc(trackMeta(CUR_TRACK || "product").b) +
     "'\">" +
     esc(trackName()) +
@@ -140,7 +140,7 @@ function home() {
         passTxt() +
         " of the points. Replay the cases where you picked weaker answers: a better answer raises your score.</div>"
       : "") +
-    '<div class="tiles">' +
+    '</div><div class="home-details"><div class="tiles">' +
     '<div class="tile"><b>' +
     S.xp +
     "</b><span>XP earned</span></div>" +
@@ -169,5 +169,5 @@ function home() {
   h += practiceHomeCard();
   h += homeSignIn();
   h += '<button class="accb ghost homeg2" onclick="go(\'tracks\')">Change track</button>';
-  return h;
+  return h + "</div></div>";
 }
