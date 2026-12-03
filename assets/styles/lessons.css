@@ -148,7 +148,7 @@ html,
 body {
   height: 100%;
   overflow: hidden;
-  background: #f0f3f8;
+  background: var(--bg);
 }
 /* Keep the phone's fixed layers inside the centered frame. */
 #app-frame {
@@ -178,6 +178,10 @@ body:has(.nav)::after {
   z-index: 6;
 }
 @media (min-width: 431px) {
+  html,
+  body {
+    background: #f0f3f8;
+  }
   #app {
     scrollbar-width: none;
   }
