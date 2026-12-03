@@ -238,8 +238,8 @@
   font-weight: 500;
   z-index: 20;
   animation: pop 0.2s ease;
-  white-space: nowrap;
-  max-width: 92vw;
+  max-width: calc(100% - 24px);
+  text-align: center;
 }
 
 /* intro + chapter screens */

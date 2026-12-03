@@ -55,16 +55,17 @@ function showTrans(el) {
   else h += '<div class="trn">No translation yet</div>';
   pop.innerHTML = h;
   pop.style.visibility = "hidden";
-  document.body.appendChild(pop);
-  var r = el.getBoundingClientRect(),
+  var frame = document.getElementById("app-frame");
+  frame.appendChild(pop);
+  var bounds = frame.getBoundingClientRect(),
+    r = el.getBoundingClientRect(),
     pw = pop.offsetWidth,
     ph = pop.offsetHeight,
-    vw = window.innerWidth,
-    vh = window.innerHeight;
-  var left = Math.max(12, Math.min(vw - pw - 12, r.left + r.width / 2 - pw / 2));
-  var top = r.top - ph - 8;
-  if (top < 12) top = r.bottom + 8;
-  if (top + ph > vh - 12) top = Math.max(12, vh - ph - 12);
+    left = r.left - bounds.left + (r.width - pw) / 2,
+    top = r.top - bounds.top - ph - 8;
+  left = Math.max(12, Math.min(bounds.width - pw - 12, left));
+  if (top < 12) top = r.bottom - bounds.top + 8;
+  if (top + ph > bounds.height - 12) top = Math.max(12, bounds.height - ph - 12);
   pop.style.left = left + "px";
   pop.style.top = top + "px";
   pop.style.visibility = "visible";
